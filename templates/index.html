@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Monitor - Management Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔔 Log Monitor Service</h1>
+            <p class="subtitle">Web Management Dashboard</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('dashboard')">📊 Dashboard</button>
+            <button class="tab-button" onclick="showTab('config')">⚙️ Settings</button>
+            <button class="tab-button" onclick="showTab('errors')">🚨 Errors</button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="card">
+                <h2>Service Status</h2>
+                <div class="status-container">
+                    <div class="status-indicator" id="statusIndicator">
+                        <span class="status-dot"></span>
+                        <span id="statusText">Checking...</span>
+                    </div>
+                    <div class="service-controls">
+                        <button class="btn btn-success" onclick="startService()">▶ Start</button>
+                        <button class="btn btn-danger" onclick="stopService()">⏹ Stop</button>
+                        <button class="btn btn-secondary" onclick="refreshStatus()">🔄 Refresh</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📁</div>
+                    <div class="stat-value" id="monitoredFiles">-</div>
+                    <div class="stat-label">Monitored Files</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-value" id="errorsFound">-</div>
+                    <div class="stat-label">Errors Found</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🕐</div>
+                    <div class="stat-value" id="lastCheck">-</div>
+                    <div class="stat-label">Last Check</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Recent Errors</h2>
+                <div id="recentErrors" class="errors-list">
+                    <p class="text-muted">No errors detected yet</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="config" class="tab-content">
+            <div class="card">
+                <h2>Configuration</h2>
+                <form id="configForm" onsubmit="saveConfig(event)">
+                    <div class="form-group">
+                        <label for="logDirectory">Log Directory:</label>
+                        <input type="text" id="logDirectory" name="log_directory" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkInterval">Check Interval (seconds):</label>
+                        <input type="number" id="checkInterval" name="check_interval_seconds" min="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="botToken">Telegram Bot Token:</label>
+                        <input type="text" id="botToken" name="telegram_bot_token" required>
+                        <small>Get from @BotFather</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chatId">Telegram Chat ID:</label>
+                        <input type="text" id="chatId" name="telegram_chat_id" required>
+                        <small>Get from @userinfobot</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="errorPatterns">Error Patterns (one per line):</label>
+                        <textarea id="errorPatterns" name="error_patterns" rows="5"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fileExtensions">Log File Extensions (comma-separated):</label>
+                        <input type="text" id="fileExtensions" name="log_file_extensions" placeholder=".log, .txt">
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">💾 Save Configuration</button>
+                        <button type="button" class="btn btn-secondary" onclick="loadConfig()">🔄 Reload</button>
+                        <button type="button" class="btn btn-info" onclick="testNotification()">📨 Test Notification</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Errors Tab -->
+        <div id="errors" class="tab-content">
+            <div class="card">
+                <h2>Error History</h2>
+                <div id="errorHistory" class="errors-list">
+                    <p class="text-muted">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Log Monitor Service &copy; 2025 | <a href="https://github.com" target="_blank">Documentation</a></p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
