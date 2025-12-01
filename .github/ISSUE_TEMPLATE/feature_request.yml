@@ -1,0 +1,44 @@
+name: ✨ Feature Request
+description: Предложить новую функцию
+title: "[FEATURE] "
+labels: ["enhancement"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за предложение! Мы всегда рады новым идеям.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую проблему решает?
+      description: Опишите проблему или потребность
+      placeholder: Мне нужно...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение
+      description: Как это должно работать?
+      placeholder: Было бы здорово, если бы...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативные решения
+      description: Рассматривали ли вы другие варианты?
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Дополнительная информация
+      description: Любые примеры, скриншоты, ссылки
+    validations:
+      required: false

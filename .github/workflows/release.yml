@@ -1,0 +1,104 @@
+name: Auto Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'  # Запуск при создании тега версии (v1.0.0, v1.1.0, etc.)
+  workflow_dispatch:  # Ручной запуск
+
+jobs:
+  build-exe:
+    name: Build Windows Executable
+    runs-on: windows-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pyinstaller
+        
+    - name: Build executable with PyInstaller
+      run: |
+        pyinstaller --clean log_monitor.spec
+        
+    - name: Prepare release package
+      run: |
+        mkdir release
+        copy dist\LogMonitorService.exe release\
+        copy config.json release\
+        copy README.md release\
+        copy LICENSE release\
+        copy install_service.bat release\
+        copy uninstall_service.bat release\
+        copy start_web.bat release\
+        mkdir release\templates
+        mkdir release\static
+        xcopy templates release\templates\ /E /Y
+        xcopy static release\static\ /E /Y
+        
+    - name: Create ZIP archive
+      run: |
+        Compress-Archive -Path release\* -DestinationPath LogMonitorService-Windows-x64.zip
+        
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: LogMonitorService-Windows-x64
+        path: LogMonitorService-Windows-x64.zip
+        retention-days: 30
+        
+    - name: Create GitHub Release
+      if: startsWith(github.ref, 'refs/tags/')
+      uses: softprops/action-gh-release@v1
+      with:
+        files: |
+          LogMonitorService-Windows-x64.zip
+          dist/LogMonitorService.exe
+        body: |
+          ## 🔔 Log Monitor Service ${{ github.ref_name }}
+          
+          ### 📦 Что включено:
+          - ✅ `LogMonitorService.exe` - автономный исполняемый файл
+          - ✅ Веб-интерфейс для управления службой
+          - ✅ Скрипты установки Windows Service
+          - ✅ Примеры конфигурации
+          - ✅ Полная документация
+          
+          ### 🚀 Быстрый старт:
+          
+          1. **Скачайте** `LogMonitorService-Windows-x64.zip`
+          2. **Распакуйте** в любую папку
+          3. **Настройте** `config.json`:
+             - Telegram Bot Token (от @BotFather)
+             - Chat ID (от @userinfobot)
+             - Путь к папке с логами
+          4. **Запустите** веб-интерфейс: `start_web.bat`
+          5. Откройте браузер: `http://localhost:8080`
+          
+          ### 📝 Установка как службы:
+          
+          Запустите от имени Администратора:
+          ```
+          install_service.bat
+          ```
+          
+          ### 📖 Документация:
+          
+          Полная документация: [README.md](https://github.com/${{ github.repository }}/blob/main/README.md)
+          
+          ### 🐛 Сообщить о проблеме:
+          
+          [Создать Issue](https://github.com/${{ github.repository }}/issues/new)
+        draft: false
+        prerelease: false
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
