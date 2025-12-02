@@ -1,0 +1,18 @@
+{
+  "log_directory": "C:\\Logs",
+  "check_interval_seconds": 3600,
+  "telegram_bot_token": "YOUR_BOT_TOKEN_HERE",
+  "telegram_chat_id": "YOUR_CHAT_ID_HERE",
+  "error_patterns": [
+    "ERROR",
+    "EXCEPTION",
+    "CRITICAL",
+    "FATAL",
+    "\\[ERROR\\]",
+    "\\[CRITICAL\\]"
+  ],
+  "log_file_extensions": [
+    ".log",
+    ".txt"
+  ]
+}
