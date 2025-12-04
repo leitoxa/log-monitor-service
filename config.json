@@ -1,15 +1,28 @@
 {
-  "log_directory": "C:\\Logs",
-  "check_interval_seconds": 3600,
+  "log_directory": "C:\\tmp\\turkestan_1cash",
+  "scan_subdirectories": true,
+  "force_full_scan": false,
+  "check_interval_seconds": 10,
   "telegram_bot_token": "YOUR_BOT_TOKEN_HERE",
   "telegram_chat_id": "YOUR_CHAT_ID_HERE",
   "error_patterns": [
     "ERROR",
+    "Error",
     "EXCEPTION",
+    "Exception",
     "CRITICAL",
     "FATAL",
+    "GetError",
+    "Failed",
+    "Fail",
+    "CODE:",
+    "\u041b\u043e\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f",
+    "\u041d\u0435\u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u044b\u0435",
+    "UFRGetLastLogicError",
     "\\[ERROR\\]",
-    "\\[CRITICAL\\]"
+    "\\[CRITICAL\\]",
+    "\u041e\u0448\u0438\u0431\u043a\u0430",
+    "\u043e\u0448\u0438\u0431\u043a\u0430"
   ],
   "log_file_extensions": [
     ".log",

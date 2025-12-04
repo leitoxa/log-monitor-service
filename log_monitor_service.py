@@ -77,10 +77,14 @@ class LogMonitorService:
             return []
             
         extensions = self.config['log_file_extensions']
+        scan_subdirs = self.config.get('scan_subdirectories', False)
         log_files = []
         
         for ext in extensions:
-            log_files.extend(log_dir.glob(f'*{ext}'))
+            if scan_subdirs:
+                log_files.extend(log_dir.glob(f'**/*{ext}'))
+            else:
+                log_files.extend(log_dir.glob(f'*{ext}'))
             
         return log_files
         
@@ -150,6 +154,32 @@ class LogMonitorService:
         except Exception as e:
             print(f"✗ Error sending notification: {e}")
             
+    def _detect_encoding(self, file_path):
+        """Detect file encoding by trying common ones
+        
+        Args:
+            file_path: Path to the file
+            
+        Returns:
+            str: Detected encoding name
+        """
+        encodings_to_try = ['utf-8', 'utf-16', 'utf-16-le', 'utf-16-be', 'cp1251', 'latin-1']
+        
+        for encoding in encodings_to_try:
+            try:
+                with open(file_path, 'r', encoding=encoding) as f:
+                    # Try to read first few lines
+                    for _ in range(10):
+                        line = f.readline()
+                        if not line:
+                            break
+                    return encoding
+            except (UnicodeDecodeError, UnicodeError):
+                continue
+        
+        # Fallback to utf-8 with error handling
+        return 'utf-8'
+
     def _process_log_file(self, file_path):
         """Process a single log file for new errors
         
@@ -171,17 +201,26 @@ class LogMonitorService:
                 
             # Only process if there's new content
             if file_size > last_position:
-                with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
+                # Detect encoding
+                encoding = self._detect_encoding(file_path)
+                print(f"    Detected encoding for {file_path.name}: {encoding}")
+                
+                with open(file_path, 'r', encoding=encoding, errors='ignore') as f:
                     # Seek to last position
                     f.seek(last_position)
                     
                     # Read new lines
-                    line_number = sum(1 for _ in open(file_path, 'r', encoding='utf-8', errors='ignore'))
+                    line_number = sum(1 for _ in open(file_path, 'r', encoding=encoding, errors='ignore'))
                     f.seek(last_position)
                     
                     for line in f:
+                        # Skip empty lines or lines with just null bytes (common in UTF-16 issues)
+                        if not line.strip() or line.replace('\x00', '').strip() == '':
+                            continue
+                            
                         error_type = self._check_error_patterns(line)
                         if error_type:
+                            print(f"    [ERROR] Found pattern '{error_type}' in {file_path.name}")
                             self._send_telegram_notification(
                                 file_path,
                                 line_number,

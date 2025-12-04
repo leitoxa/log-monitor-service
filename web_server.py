@@ -214,7 +214,35 @@ def get_stats():
     })
 
 
-def run_web_server(host='0.0.0.0', port=8080):
+@app.route('/api/debug-scan')
+def debug_scan():
+    """Debug endpoint to see what files are being scanned"""
+    if not monitor_service:
+        return jsonify({'error': 'Monitor service not running'}), 400
+    
+    log_files = monitor_service._get_log_files()
+    
+    debug_info = {
+        'config_dir': monitor_service.config['log_directory'],
+        'scan_subdirs': monitor_service.config.get('scan_subdirectories', False),
+        'extensions': monitor_service.config['log_file_extensions'],
+        'total_files_found': len(log_files),
+        'files': []
+    }
+    
+    for file_path in log_files:
+        file_info = {
+            'name': file_path.name,
+            'full_path': str(file_path),
+            'size_bytes': file_path.stat().st_size if file_path.exists() else 0,
+            'last_position': monitor_service.file_positions.get(str(file_path), 0)
+        }
+        debug_info['files'].append(file_info)
+    
+    return jsonify(debug_info)
+
+
+def run_web_server(host='0.0.0.0', port=5000):
     """Run the web server"""
     print(f"Starting Log Monitor Web Interface on http://{host}:{port}")
     print(f"Open your browser and navigate to: http://localhost:{port}")
