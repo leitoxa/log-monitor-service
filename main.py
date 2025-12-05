@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Serik Muftakhidinov
+# All rights reserved.
+
 """
 Log Monitor Service - Main Entry Point
 Can run as console application or Windows Service

@@ -1,4 +1,6 @@
 @echo off
+REM Copyright (c) 2025 Serik Muftakhidinov
+REM All rights reserved.
 REM Build script for Log Monitor Service
 REM This creates a standalone .exe file
 

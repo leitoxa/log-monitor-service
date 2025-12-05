@@ -1,4 +1,6 @@
 @echo off
+REM Copyright (c) 2025 Serik Muftakhidinov
+REM All rights reserved.
 REM Git Release Script
 REM Создание тега и автоматический запуск GitHub Actions для релиза
 
@@ -89,6 +91,6 @@ echo 2. Create ZIP archive
 echo 3. Publish release on GitHub
 echo.
 echo Check progress at:
-echo https://github.com/YOUR_USERNAME/log-monitor-service/actions
+echo https://github.com/leitoxa/log-monitor-service/actions
 echo.
 pause

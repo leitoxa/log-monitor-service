@@ -1,4 +1,6 @@
 @echo off
+REM Copyright (c) 2025 Serik Muftakhidinov
+REM All rights reserved.
 REM Install Log Monitor Service as Windows Service
 REM Must be run as Administrator
 

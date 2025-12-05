@@ -1,4 +1,6 @@
 @echo off
+REM Copyright (c) 2025 Serik Muftakhidinov
+REM All rights reserved.
 REM Quick Git Push Script
 REM Автоматический add, commit и push
 

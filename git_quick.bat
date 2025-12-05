@@ -1,4 +1,6 @@
 @echo off
+REM Copyright (c) 2025 Serik Muftakhidinov
+REM All rights reserved.
 REM Quick Commit and Push
 REM Для быстрых изменений с коротким сообщением
 

@@ -1,4 +1,6 @@
 @echo off
+REM Copyright (c) 2025 Serik Muftakhidinov
+REM All rights reserved.
 REM Start Log Monitor Web Interface
 
 echo ============================================
@@ -23,7 +25,7 @@ echo Starting web server...
 echo.
 echo ============================================
 echo Web interface will open at:
-echo http://localhost:8080
+echo http://localhost:5000
 echo ============================================
 echo.
 echo Press Ctrl+C to stop the server

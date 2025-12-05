@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Serik Muftakhidinov
+# All rights reserved.
+
 """
 Windows Service wrapper for Log Monitor
 Allows the log monitor to run as a Windows Service
