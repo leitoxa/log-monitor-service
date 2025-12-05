@@ -103,6 +103,7 @@ async function loadConfig() {
         const config = await response.json();
 
         document.getElementById('logDirectory').value = config.log_directory;
+        document.getElementById('scanSubdirectories').checked = config.scan_subdirectories || false;
         document.getElementById('checkInterval').value = config.check_interval_seconds;
         document.getElementById('botToken').value = config.telegram_bot_token;
         document.getElementById('chatId').value = config.telegram_chat_id;
@@ -123,6 +124,7 @@ async function saveConfig(event) {
 
         const config = {
             log_directory: formData.get('log_directory'),
+            scan_subdirectories: document.getElementById('scanSubdirectories').checked,
             check_interval_seconds: parseInt(formData.get('check_interval_seconds')),
             telegram_bot_token: formData.get('telegram_bot_token'),
             telegram_chat_id: formData.get('telegram_chat_id'),
