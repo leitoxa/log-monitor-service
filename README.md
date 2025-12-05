@@ -52,7 +52,7 @@ start_web.bat
 python web_server.py
 ```
 
-Откройте браузер: `http://localhost:8080`
+Откройте браузер: `http://localhost:5000`
 
 ## 📦 Сборка .exe файла
 
